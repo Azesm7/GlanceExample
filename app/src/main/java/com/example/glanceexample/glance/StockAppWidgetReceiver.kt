@@ -1,0 +1,23 @@
+package com.example.glanceexample.glance
+
+import android.content.Context
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+/**
+ * Приёмник виджета: связывает систему с классом StockAppWidget
+ * и при первом добавлении виджета на главный экран обновляет цену.
+ */
+class StockAppWidgetReceiver : GlanceAppWidgetReceiver() {
+
+    override val glanceAppWidget = StockAppWidget()
+
+    override fun onEnabled(context: Context) {
+        super.onEnabled(context)
+        CoroutineScope(Dispatchers.IO).launch {
+            PriceDataRepo.update()
+        }
+    }
+}
